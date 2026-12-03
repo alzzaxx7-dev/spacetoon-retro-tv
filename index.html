@@ -2,54 +2,78 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827"><title>قناة سبيستون | تلفزيون الذكريات</title>
+<meta name="theme-color" content="#101827"><title>سبيستون 2005–2007 | تلفزيون الذكريات</title>
 <style>
-:root{--gold:#ffd66b;--cyan:#65d9f2;--ink:#101827;--panel:#1b2638}*{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:#f8f4e9;background:radial-gradient(ellipse at 50% 0,#304663 0,#111b2b 48%,#080d16 100%);font-family:Tahoma,Arial,sans-serif}
-header{text-align:center;padding:26px 16px 12px}header .logo{font-weight:900;font-size:clamp(30px,6vw,54px);color:var(--gold);text-shadow:0 3px 0 #9a4b24,0 0 22px #ffc44d55;letter-spacing:1px}
-header p{margin:8px 0;color:#c6d4e6}
-main{width:min(1050px,94vw);margin:14px auto 40px}
-.tv-shell{background:linear-gradient(145deg,#46556a,#1d293a 40%,#0c1420);padding:clamp(14px,3vw,28px);border-radius:34px;box-shadow:0 22px 60px #0009,inset 0 2px 5px #ffffff55;border:2px solid #74859a}
-.tv-frame{background:#070b11;border-radius:25px;padding:12px;box-shadow:inset 0 0 25px #000;position:relative}
-.screen{aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;position:relative}
-.screen iframe{width:100%;height:100%;border:0;display:block}
-.screen:after{content:"";pointer-events:none;position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 3px,#00000012 4px 5px);box-shadow:inset 0 0 55px #0008}
-.tv-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 6px 2px;flex-wrap:wrap}
-.brand{font-size:24px;font-weight:900;color:var(--gold)}.status{font-size:13px;color:#b8c9d9}
-.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:18px}
-.panel{background:#182538eF;border:1px solid #52647a;border-radius:16px;padding:15px}
-.panel h2{font-size:16px;color:var(--gold);margin:0 0 12px}
-button,select{font:inherit;border-radius:10px;border:1px solid #667b91;background:#263a52;color:white;padding:11px 13px;cursor:pointer}
-button:hover,select:hover{border-color:var(--gold)}button:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-.channel-list{display:flex;gap:8px;flex-wrap:wrap}.channel-list button.active{background:#a64e29;border-color:#ffd66b;color:#fff}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row select{flex:1;min-width:110px}
-.hint{font-size:12px;line-height:1.8;color:#aebed0;margin:12px 2px 0}
-footer{text-align:center;color:#8193a8;font-size:12px;padding:0 18px 26px}
-@media(max-width:560px){.tv-shell{padding:10px;border-radius:22px}.tv-frame{padding:7px}.tv-bottom{padding:12px 3px 3px}.brand{font-size:20px}}
+:root{--gold:#ffd66b;--cyan:#65d9f2;--ink:#101827;--panel:#1b2638;--muted:#afc0d2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f8f4e9;background:radial-gradient(ellipse at 50% 0,#304663 0,#111b2b 48%,#080d16 100%);font-family:Tahoma,Arial,sans-serif}
+header{text-align:center;padding:24px 16px 10px}header .logo{font-weight:900;font-size:clamp(30px,6vw,54px);color:var(--gold);text-shadow:0 3px 0 #9a4b24,0 0 22px #ffc44d55}
+header p{margin:8px 0;color:#c6d4e6}main{width:min(1120px,94vw);margin:14px auto 38px}
+.tv-shell{background:linear-gradient(145deg,#46556a,#1d293a 40%,#0c1420);padding:clamp(12px,3vw,25px);border-radius:30px;box-shadow:0 22px 60px #0009,inset 0 2px 5px #ffffff55;border:2px solid #74859a}
+.tv-frame{background:#070b11;border-radius:22px;padding:10px;box-shadow:inset 0 0 25px #000}.screen{aspect-ratio:16/9;background:#000;border-radius:13px;overflow:hidden;position:relative}
+.screen iframe{width:100%;height:100%;border:0;display:block}.screen:after{content:"";pointer-events:none;position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 3px,#00000012 4px 5px);box-shadow:inset 0 0 55px #0008}
+.tv-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 5px 1px;flex-wrap:wrap}.brand{font-size:23px;font-weight:900;color:var(--gold)}.status{font-size:13px;color:#c2d2e2}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.8fr);gap:14px;margin-top:16px}
+.panel{background:#182538ef;border:1px solid #52647a;border-radius:15px;padding:15px;min-width:0}.panel h2{font-size:17px;color:var(--gold);margin:0 0 12px}
+.schedule{display:grid;gap:7px}.slot{display:grid;grid-template-columns:92px 1fr;gap:9px;align-items:center;text-align:right;width:100%;background:#22354c;border:1px solid #52647a;border-radius:10px;padding:10px;color:#fff}
+.slot.active{border-color:var(--gold);background:#5b4329}.time{color:var(--cyan);font-weight:bold;direction:ltr;text-align:center}.slot small{display:block;color:#b9c8d8;margin-top:4px;line-height:1.5}
+button,select{font:inherit;border-radius:9px;border:1px solid #667b91;background:#263a52;color:white;padding:10px 12px;cursor:pointer}button:hover,select:hover{border-color:var(--gold)}button:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hint{font-size:12px;line-height:1.85;color:var(--muted);margin:10px 2px 0}
+.tag{display:inline-block;border-radius:30px;padding:3px 8px;font-size:11px;background:#35475d;color:#d9e6f3;margin-inline-start:5px}.tag.verified{background:#254a3c;color:#baf1d3}.tag.rebuild{background:#594322;color:#ffe0a0}
+.breaks{display:flex;gap:7px;flex-wrap:wrap}.breaks button{font-size:12px}
+footer{text-align:center;color:#8193a8;font-size:12px;padding:0 18px 25px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.slot{grid-template-columns:78px 1fr}.tv-shell{border-radius:22px}.tv-frame{padding:7px}}
 </style></head>
 <body>
-<header><div class="logo">سبيستون</div><p>قناة شباب المستقبل • عُد إلى تلفزيون الطفولة</p></header>
+<header><div class="logo">سبيستون</div><p>قناة شباب المستقبل • رحلة إلى 2005–2007</p></header>
 <main>
-<section class="tv-shell" aria-label="تلفزيون سبيستون القديم">
- <div class="tv-frame"><div class="screen"><iframe id="player" title="مشغل سبيستون داخل التلفزيون" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLyIWNw10KWi0odz5Vsr9auZC2rUrr2Hs4&index=1&autoplay=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
- <div class="tv-bottom"><div class="brand">SPACETOON</div><div class="status" id="status">على الهواء • اختر قناة وابدأ المشاهدة</div></div>
+<section class="tv-shell" aria-label="تلفزيون سبيستون">
+ <div class="tv-frame"><div class="screen"><iframe id="player" title="أرشيف سبيستون داخل شاشة التلفزيون" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUfiDc-hBDO015C6nj5uVuiQ&autoplay=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
+ <div class="tv-bottom"><div class="brand">SPACETOON • 2005–2007</div><div class="status" id="status">أرشيف سبيستون • اختر فقرة من جدول اليوم</div></div>
 </section>
-<section class="controls">
- <div class="panel"><h2>القنوات</h2><div class="channel-list" id="channels"><button class="active" data-channel="general">سبيستون</button><button data-channel="action">أكشن</button><button data-channel="adventure">مغامرات</button><button data-channel="comedy">كوميديا</button><button data-channel="sports">رياضة</button></div></div>
- <div class="panel"><h2>الزمن الجميل</h2><div class="row"><select id="year" aria-label="اختر السنة"><option value="1">2000 – البدايات</option><option value="12">2002</option><option value="24" selected>2003</option><option value="38">2004</option><option value="52">2005</option><option value="68">2006</option><option value="82">2007</option><option value="96">2008</option><option value="110">2009</option><option value="124">2010</option></select><button id="tune">غيّر السنة</button></div><p class="hint">اختيار السنة يغيّر موضع التشغيل داخل قائمة الفيديوهات، ولا يعني أن كل مقطع موثّق من تلك السنة.</p></div>
- <div class="panel"><h2>جهاز التحكم</h2><div class="row"><button id="prev">السابق ◀</button><button id="next">التالي ▶</button><button id="reload">إعادة التشغيل ↻</button></div><p class="hint">التشغيل يظهر داخل شاشة التلفزيون، دون فتح صفحة فيديو منفصلة.</p></div>
-</section>
-<p class="hint">هذه تجربة أرشيفية غير رسمية تعتمد على قائمة تشغيل عامة من YouTube. قد تتغير المقاطع أو تتوقف حسب توفرها وحقوق نشرها وإعدادات YouTube. سبيستون علامة تجارية لأصحابها.</p>
-</main><footer>صُنعت بحبّ لذكريات سبيستون ✦ ليست قناة بث رسمية</footer>
+<div class="layout">
+ <section class="panel"><h2>جدول يوم تلفزيوني تجريبي <span class="tag rebuild">إعادة بناء تاريخية</span></h2>
+ <div class="schedule" id="schedule">
+  <button class="slot" data-kind="archive"><span class="time">06:00–08:00</span><span>صباح الكواكب<small>فقرات أطفال ورسوم قصيرة • إعادة بناء</small></span></button>
+  <button class="slot" data-kind="archive"><span class="time">08:00–10:00</span><span>كوكب مغامرات<small>مغامرات وأعمال عائلية من مكتبة الفترة • إعادة بناء</small></span></button>
+  <button class="slot" data-kind="archive"><span class="time">10:00–12:00</span><span>كوكب أكشن<small>مسلسلات حركة ومغامرة • إعادة بناء</small></span></button>
+  <button class="slot" data-kind="archive"><span class="time">12:00–14:00</span><span>كوكب كوميديا<small>رسوم كوميدية وفواصل • إعادة بناء</small></span></button>
+  <button class="slot" data-kind="archive"><span class="time">14:00–16:00</span><span>كوكب زمردة<small>فقرة موجهة للفتيات والعائلة • إعادة بناء</small></span></button>
+  <button class="slot" data-kind="archive"><span class="time">16:00–18:00</span><span>كوكب رياضة<small>مسلسلات رياضية ومنافسات • إعادة بناء</small></span></button>
+  <button class="slot" data-kind="episode"><span class="time">18:00–20:00</span><span>موكب العصور <span class="tag verified">حلقات أرشيفية موجودة</span><small>برنامج موثق على سبيستون 2006؛ الحلقات المحفوظة متاحة عبر أرشيف القناة.</small></span></button>
+  <button class="slot" data-kind="archive"><span class="time">20:00–22:00</span><span>سهرة المسلسلات<small>إعادة حلقات من برامج النهار • إعادة بناء</small></span></button>
+  <button class="slot" data-kind="archive"><span class="time">22:00–00:00</span><span>إعادات المساء<small>إعادة برامج مختارة قبل فترة الإغلاق • إعادة بناء</small></span></button>
+  <button class="slot" data-kind="archive"><span class="time">00:00–06:00</span><span>إعادة منتصف الليل<small>فترة إعادة ليلية؛ تفاصيل ترتيبها اليومي غير موثقة هنا.</small></span></button>
+ </div>
+ <p class="hint">هذا جدول يوم كامل مُعاد بناؤه لأجواء الحقبة، وليس جدول بث أصلياً موثقاً ليوم بعينه. لا توجد لدينا حالياً ورقة بث أصلية تثبت هذه الأوقات أو ترتيب البرامج.</p>
+ </section>
+ <aside class="panel"><h2>فواصل وإعلانات من الأرشيف</h2>
+ <div class="breaks">
+  <button data-video="bw5erN6FRVg" data-label="إبقوا معنا • فاصل أرشيفي">إبقوا معنا</button>
+  <button data-video="35GC15AxWbo" data-label="يحكى أن • إعلان أرشيفي">يحكى أن</button>
+  <button data-video="G_oI_luTLA8" data-label="خبوط • إعلان أرشيفي">خبوط</button>
+  <button data-video="TchPewcUMRQ" data-label="مورتال كومبات • إعلان أرشيفي">مورتال كومبات</button>
+  <button data-video="GW7onKmI1T4" data-label="أوف سايد • إعلان أرشيفي">أوف سايد</button>
+  <button data-video="36wrMxNL74g" data-label="سوبرمان • إعلان أرشيفي">سوبرمان</button>
+  <button data-video="pBbyaMERhcc" data-label="فيفي والزهرات الصغيرات • إعلان أرشيفي">فيفي والزهرات الصغيرات</button>
+  <button data-video="SZsVODi7B70" data-label="سلاحف النينجا • إعلان أرشيفي">سلاحف النينجا</button>
+ </div>
+ <p class="hint">هذه المقاطع منشورة بوصفها فواصل/إعلانات من حقبة 2005–2012، ولا يمكن تأكيد أن كل واحد منها يعود تحديداً إلى 2005 أو 2006 أو 2007.</p>
+ <hr style="border-color:#52647a;margin:15px 0">
+ <h2>مكتبة الحلقات المحفوظة</h2>
+ <p class="hint">المشغل يبدأ بقائمة رفع قناة Spacetoon Archives. ابحث داخل القائمة عن الحلقات الكاملة؛ الترتيب فيها هو ترتيب الأرشيف المنشور، وليس ترتيب بث القناة الأصلي.</p>
+ <div class="row"><button id="archive">افتح مكتبة الحلقات داخل التلفزيون</button><button id="replay">إعادة تحميل</button></div>
+ <p class="hint"><span class="tag verified">موثق</span> وجود تسجيل/حلقة في الأرشيف أو ارتباط برنامج بالحقبة. <span class="tag rebuild">إعادة بناء</span> وقت الفقرة وترتيبها المقترح.</p>
+ </aside>
+</div>
+<p class="hint">ملاحظة حقوق: الموقع لا يستضيف أو ينسخ الحلقات؛ يشغّل تضمينات YouTube من قنوات الأرشيف. قد تختفي بعض الفيديوهات أو تُقيّد بحسب حقوق النشر أو البلد.</p>
+</main><footer>تجربة أرشيفية غير رسمية • جميع الحقوق لأصحابها</footer>
 <script>
-const playlist='PLyIWNw10KWi0odz5Vsr9auZC2rUrr2Hs4';
-const channelOffsets={general:0,action:3,adventure:7,comedy:11,sports:15};
-let channel='general',index=1;
-const player=document.getElementById('player'),year=document.getElementById('year'),status=document.getElementById('status');
-function tune(n){index=Math.max(1,Number(n)||1);player.src='https://www.youtube-nocookie.com/embed/videoseries?list='+playlist+'&index='+index+'&autoplay=0';status.textContent='على الهواء • المقطع رقم '+index;}
-document.getElementById('channels').addEventListener('click',e=>{const b=e.target.closest('button[data-channel]');if(!b)return;channel=b.dataset.channel;document.querySelectorAll('#channels button').forEach(x=>x.classList.toggle('active',x===b));tune(Number(year.value)+channelOffsets[channel]);});
-document.getElementById('tune').addEventListener('click',()=>tune(Number(year.value)+channelOffsets[channel]));
-document.getElementById('prev').addEventListener('click',()=>{index=Math.max(1,index-1);tune(index)});
-document.getElementById('next').addEventListener('click',()=>tune(index+1));
-document.getElementById('reload').addEventListener('click',()=>tune(index));
+const archiveList='UUfiDc-hBDO015C6nj5uVuiQ';
+const player=document.getElementById('player'),status=document.getElementById('status');
+function playArchive(label){player.src='https://www.youtube-nocookie.com/embed/videoseries?list='+archiveList+'&autoplay=0';status.textContent=label||'مكتبة الحلقات • ترتيب الأرشيف';}
+function playVideo(id,label){player.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=0&rel=0';status.textContent=label;}
+document.querySelectorAll('[data-video]').forEach(b=>b.addEventListener('click',()=>playVideo(b.dataset.video,b.dataset.label)));
+document.getElementById('archive').addEventListener('click',()=>playArchive('مكتبة الحلقات • أرشيف Spacetoon Archives'));
+document.getElementById('replay').addEventListener('click',()=>{const s=player.src;player.src='';player.src=s;});
+document.querySelectorAll('.slot').forEach((b,i)=>b.addEventListener('click',()=>{document.querySelectorAll('.slot').forEach(x=>x.classList.remove('active'));b.classList.add('active');playArchive('فقرة '+b.innerText.replace(/\s+/g,' ').trim()+' • افتح قائمة الأرشيف واختر الحلقة المتاحة');}));
 </script></body></html>
