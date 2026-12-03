@@ -90,5 +90,25 @@ function playVideo(id,label){player.src='https://www.youtube-nocookie.com/embed/
 document.querySelectorAll('[data-video]').forEach(b=>b.addEventListener('click',()=>playVideo(b.dataset.video,b.dataset.label)));
 document.getElementById('archive').addEventListener('click',()=>playArchive('مكتبة الحلقات • أرشيف Spacetoon Archives'));
 document.getElementById('replay').addEventListener('click',()=>{const s=player.src;player.src='';player.src=s;});
-document.querySelectorAll('.slot').forEach((b,i)=>b.addEventListener('click',()=>{document.querySelectorAll('.slot').forEach(x=>x.classList.remove('active'));b.classList.add('active');playArchive('فقرة '+b.innerText.replace(/\s+/g,' ').trim()+' • افتح قائمة الأرشيف واختر الحلقة المتاحة');}));
+const scheduleVideos=[
+ {type:'dm',id:'x3fc55x',label:'تسجيل 2005 • تشاهدون اليوم وفواصل قديمة'},
+ {type:'yt',id:'bw5erN6FRVg',label:'إبقوا معنا • فاصل أرشيفي'},
+ {type:'yt',id:'35GC15AxWbo',label:'يحكى أن • فاصل أرشيفي'},
+ {type:'yt',id:'G_oI_luTLA8',label:'خبوط • فاصل أرشيفي'},
+ {type:'yt',id:'TchPewcUMRQ',label:'مورتال كومبات • إعلان أرشيفي'},
+ {type:'dm',id:'x3jyvkw',label:'فاصل كوكب زمردة • 2006'},
+ {type:'yt',id:'Hd53u77fTpc',label:'فاصل كوكب رياضة • 2005'},
+ {type:'yt',id:'cTsUR7nAB1c',label:'فاصل كوكب تاريخ • 2006'},
+ {type:'yt',id:'Ei7fsSnuDFo',label:'فاصل كوكب زمردة • 2006'},
+ {type:'yt',id:'MFRnf3I_sAM',label:'تجميعة فواصل سبيستون 2000–2009'}
+];
+document.querySelectorAll('.slot').forEach((b,i)=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.slot').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');
+ const item=scheduleVideos[i];
+ if(!item)return;
+ const label=b.querySelector('span:nth-child(2)').childNodes[0].textContent.trim()+' • '+item.label;
+ if(item.type==='dm')playDailymotion(item.id,label);
+ else playVideo(item.id,label);
+}));
 </script></body></html>
