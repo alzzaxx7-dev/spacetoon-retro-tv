@@ -72,43 +72,41 @@ footer{text-align:center;color:#8193a8;font-size:12px;padding:0 18px 25px}
  </div>
  <p class="hint">هذه المقاطع منشورة بوصفها فواصل/إعلانات من حقبة 2005–2012، ولا يمكن تأكيد أن كل واحد منها يعود تحديداً إلى 2005 أو 2006 أو 2007.</p>
  <hr style="border-color:#52647a;margin:15px 0">
- <h2>مكتبة الحلقات المحفوظة</h2>
- <p class="hint">المشغل يبدأ بقائمة رفع قناة Spacetoon Archives. ابحث داخل القائمة عن الحلقات الكاملة؛ الترتيب فيها هو ترتيب الأرشيف المنشور، وليس ترتيب بث القناة الأصلي.</p>
- <div class="row"><button id="archive">افتح مكتبة الحلقات داخل التلفزيون</button><button id="replay">إعادة تحميل</button></div>
- <p class="hint"><span class="tag verified">موثق</span> وجود تسجيل/حلقة في الأرشيف أو ارتباط برنامج بالحقبة. <span class="tag rebuild">إعادة بناء</span> وقت الفقرة وترتيبها المقترح.</p>
+ <h2>مصادر أرشيفية خارج YouTube</h2>
+ <p class="hint">أضفنا هنا التسجيلات المنشورة خارج YouTube. افتح المصدر من الرابط؛ بعض المواقع تعرض التسجيل في صفحتها ولا تسمح بتضمينه داخل شاشة التلفزيون.</p>
+ <div class="breaks">
+  <button data-dm="x3fc55x" data-label="تسجيل سبيستون 2005 • تشاهدون اليوم وفواصل قديمة">شغّل تسجيل 2005 داخل التلفزيون</button>
+  <a href="https://www.dailymotion.com/video/x3fc55x" target="_blank" rel="noopener">فتح تسجيل 2005 على Dailymotion</a>
+  <a href="https://www.dailymotion.com/playlist/xaxnk6" target="_blank" rel="noopener">أرشيف فواصل سبيستون على Dailymotion</a>
+  <a href="https://nogomi-videos.ru/search/%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86-%D8%AA%D9%84%D9%81%D8%B2%D9%8A%D9%88%D9%86-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%D9%8A%D9%86-%D8%A7%D9%81%D8%AA%D8%AA%D8%A7%D8%AD-2002" target="_blank" rel="noopener">تسجيل ساعة من بث 2002 • Nogomi</a>
+ </div>
+ <p class="hint">تسجيل 2005 هو مقطع قصير يجمع فقرة «تشاهدون اليوم» وفواصل. صفحة Nogomi تعرض نتيجة بعنوان بث سبيستون 2002 ومدتها 1:00:11؛ هذا أقدم من هدفنا 2005–2007. روابط المصادر تفتح خارج المشغل عند الحاجة.</p>
+ <p class="hint"><span class="tag verified">مصدر خارجي</span> لم نعد نستخدم مشغل YouTube في هذا الموقع. <span class="tag rebuild">إعادة بناء</span> جدول اليوم المقترح ليس جدول بث أصلياً موثقاً.</p>
  </aside>
 </div>
 <p class="hint">ملاحظة حقوق: الموقع لا يستضيف أو ينسخ الحلقات؛ يشغّل تضمينات YouTube من قنوات الأرشيف. قد تختفي بعض الفيديوهات أو تُقيّد بحسب حقوق النشر أو البلد.</p>
 </main><footer>تجربة أرشيفية غير رسمية • جميع الحقوق لأصحابها</footer>
 <script>
-const archiveList='UUfiDc-hBDO015C6nj5uVuiQ';
 const player=document.getElementById('player'),status=document.getElementById('status');
-function playArchive(label){player.src='https://www.youtube-nocookie.com/embed/videoseries?list='+archiveList+'&autoplay=0';status.textContent=label||'مكتبة الحلقات • ترتيب الأرشيف';}
-function playDailymotion(id,label){player.src='https://www.dailymotion.com/embed/video/'+id;status.textContent=label;}
+function playDailymotion(id,label){
+ player.src='https://www.dailymotion.com/embed/video/'+id;
+ status.textContent=label||'تسجيل أرشيفي • Dailymotion';
+}
 document.querySelectorAll('[data-dm]').forEach(b=>b.addEventListener('click',()=>playDailymotion(b.dataset.dm,b.dataset.label)));
-function playVideo(id,label){player.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=0&rel=0';status.textContent=label;}
-document.querySelectorAll('[data-video]').forEach(b=>b.addEventListener('click',()=>playVideo(b.dataset.video,b.dataset.label)));
-document.getElementById('archive').addEventListener('click',()=>playArchive('مكتبة الحلقات • أرشيف Spacetoon Archives'));
-document.getElementById('replay').addEventListener('click',()=>{const s=player.src;player.src='';player.src=s;});
-const scheduleVideos=[
- {type:'dm',id:'x3fc55x',label:'تسجيل 2005 • تشاهدون اليوم وفواصل قديمة'},
- {type:'yt',id:'bw5erN6FRVg',label:'إبقوا معنا • فاصل أرشيفي'},
- {type:'yt',id:'35GC15AxWbo',label:'يحكى أن • فاصل أرشيفي'},
- {type:'yt',id:'G_oI_luTLA8',label:'خبوط • فاصل أرشيفي'},
- {type:'yt',id:'TchPewcUMRQ',label:'مورتال كومبات • إعلان أرشيفي'},
- {type:'dm',id:'x3jyvkw',label:'فاصل كوكب زمردة • 2006'},
- {type:'yt',id:'Hd53u77fTpc',label:'فاصل كوكب رياضة • 2005'},
- {type:'yt',id:'cTsUR7nAB1c',label:'فاصل كوكب تاريخ • 2006'},
- {type:'yt',id:'Ei7fsSnuDFo',label:'فاصل كوكب زمردة • 2006'},
- {type:'yt',id:'MFRnf3I_sAM',label:'تجميعة فواصل سبيستون 2000–2009'}
+document.getElementById('replay')?.addEventListener('click',()=>{const src=player.src;player.src='';player.src=src;});
+const scheduleSources=[
+ {id:'x3fc55x',label:'تسجيل 2005 • تشاهدون اليوم وفواصل قديمة'},
+ {id:'x3k29sh',label:'فاصل كوكب علوم • 2006'},
+ {id:'x3k0hn1',label:'فاصل كوكب أبجد • 2006'},
+ {id:'x3jyvkw',label:'فاصل كوكب زمردة • 2006'},
+ null,null,null,null,null,null
 ];
 document.querySelectorAll('.slot').forEach((b,i)=>b.addEventListener('click',()=>{
  document.querySelectorAll('.slot').forEach(x=>x.classList.remove('active'));
  b.classList.add('active');
- const item=scheduleVideos[i];
- if(!item)return;
- const label=b.querySelector('span:nth-child(2)').childNodes[0].textContent.trim()+' • '+item.label;
- if(item.type==='dm')playDailymotion(item.id,label);
- else playVideo(item.id,label);
+ const item=scheduleSources[i];
+ const slotName=b.querySelector('span:nth-child(2)').childNodes[0].textContent.trim();
+ if(item) playDailymotion(item.id,slotName+' • '+item.label);
+ else status.textContent=slotName+' • لا يتوفر حتى الآن تسجيل خارجي موثّق لهذه الفقرة؛ لم نضع فيديو بديلاً غير مطابق.';
 }));
 </script></body></html>
