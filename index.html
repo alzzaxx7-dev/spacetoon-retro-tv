@@ -27,7 +27,7 @@ footer{text-align:center;color:#8193a8;font-size:12px;padding:0 18px 25px}
 <header><div class="logo">سبيستون</div><p>قناة شباب المستقبل • رحلة إلى 2005–2007</p></header>
 <main>
 <section class="tv-shell" aria-label="تلفزيون سبيستون">
- <div class="tv-frame"><div class="screen"><iframe id="player" title="أرشيف سبيستون داخل شاشة التلفزيون" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUfiDc-hBDO015C6nj5uVuiQ&autoplay=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
+ <div class="tv-frame"><div class="screen"><iframe id="player" title="أرشيف سبيستون داخل شاشة التلفزيون" src="https://www.dailymotion.com/embed/video/x3fc55x" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
  <div class="tv-bottom"><div class="brand">SPACETOON • 2005–2007</div><div class="status" id="status">أرشيف سبيستون • اختر فقرة من جدول اليوم</div></div>
 </section>
 <div class="layout">
@@ -46,7 +46,16 @@ footer{text-align:center;color:#8193a8;font-size:12px;padding:0 18px 25px}
  </div>
  <p class="hint">هذا جدول يوم كامل مُعاد بناؤه لأجواء الحقبة، وليس جدول بث أصلياً موثقاً ليوم بعينه. لا توجد لدينا حالياً ورقة بث أصلية تثبت هذه الأوقات أو ترتيب البرامج.</p>
  </section>
- <aside class="panel"><h2>فواصل وإعلانات من الأرشيف</h2>
+ <aside class="panel"><h2>تسجيلات بث تلفزيوني قديمة • VHS / TV capture</h2>
+ <div class="breaks">
+  <button data-dm="x3fc55x" data-label="تسجيل 2005 • تشاهدون اليوم وفواصل قديمة">تسجيل 2005 • تشاهدون اليوم</button>
+  <button data-dm="x3k29sh" data-label="فاصل كوكب علوم • 2006">فاصل كوكب علوم 2006</button>
+  <button data-dm="x3k0hn1" data-label="فاصل كوكب أبجد • 2006">فاصل كوكب أبجد 2006</button>
+  <button data-dm="x3jyvkw" data-label="فاصل كوكب زمردة • 2006">فاصل كوكب زمردة 2006</button>
+ </div>
+ <p class="hint">هذه تسجيلات تلفزيونية قديمة منشورة على Dailymotion. تسجيل 2005 يجمع فقرة "تشاهدون اليوم" وفواصل؛ تسجيلات 2006 المتاحة هنا فواصل قصيرة وليست بثاً كاملاً طوال اليوم. <a href="https://www.dailymotion.com/video/x3fc55x" target="_blank" rel="noopener">المصدر الأصلي</a>.</p>
+ <hr style="border-color:#52647a;margin:15px 0">
+ <h2>مقاطع أرشيفية إضافية</h2>
  <div class="breaks">
   <button data-video="bw5erN6FRVg" data-label="إبقوا معنا • فاصل أرشيفي">إبقوا معنا</button>
   <button data-video="35GC15AxWbo" data-label="يحكى أن • إعلان أرشيفي">يحكى أن</button>
@@ -71,6 +80,8 @@ footer{text-align:center;color:#8193a8;font-size:12px;padding:0 18px 25px}
 const archiveList='UUfiDc-hBDO015C6nj5uVuiQ';
 const player=document.getElementById('player'),status=document.getElementById('status');
 function playArchive(label){player.src='https://www.youtube-nocookie.com/embed/videoseries?list='+archiveList+'&autoplay=0';status.textContent=label||'مكتبة الحلقات • ترتيب الأرشيف';}
+function playDailymotion(id,label){player.src='https://www.dailymotion.com/embed/video/'+id;status.textContent=label;}
+document.querySelectorAll('[data-dm]').forEach(b=>b.addEventListener('click',()=>playDailymotion(b.dataset.dm,b.dataset.label)));
 function playVideo(id,label){player.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=0&rel=0';status.textContent=label;}
 document.querySelectorAll('[data-video]').forEach(b=>b.addEventListener('click',()=>playVideo(b.dataset.video,b.dataset.label)));
 document.getElementById('archive').addEventListener('click',()=>playArchive('مكتبة الحلقات • أرشيف Spacetoon Archives'));
