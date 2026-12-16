@@ -10,7 +10,7 @@ header{text-align:center;padding:24px 16px 10px}header .logo{font-weight:900;fon
 header p{margin:8px 0;color:#c6d4e6}main{width:min(1120px,94vw);margin:14px auto 38px}
 .tv-shell{background:linear-gradient(145deg,#46556a,#1d293a 40%,#0c1420);padding:clamp(12px,3vw,25px);border-radius:30px;box-shadow:0 22px 60px #0009,inset 0 2px 5px #ffffff55;border:2px solid #74859a}
 .tv-frame{background:#070b11;border-radius:22px;padding:10px;box-shadow:inset 0 0 25px #000}.screen{aspect-ratio:16/9;background:#000;border-radius:13px;overflow:hidden;position:relative}
-.screen iframe{width:100%;height:100%;border:0;display:block}.screen:after{content:"";pointer-events:none;position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 3px,#00000012 4px 5px);box-shadow:inset 0 0 55px #0008}
+.screen [hidden]{display:none}.off-air{position:absolute;inset:0;display:grid;place-content:center;padding:18px;text-align:center;background:radial-gradient(ellipse,#192438,#05080c);color:var(--muted);line-height:1.6}.off-air strong{display:block;color:var(--gold);font-size:clamp(16px,4vw,24px)}.off-air span{display:block;margin-top:6px;font-size:clamp(12px,3vw,14px)}#source-link,.archive-links a{color:var(--cyan)}.archive-links{display:grid;gap:8px;margin-top:8px}.screen iframe{width:100%;height:100%;border:0;display:block}.screen:after{content:"";pointer-events:none;position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 3px,#00000012 4px 5px);box-shadow:inset 0 0 55px #0008}
 .tv-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 5px 1px;flex-wrap:wrap}.brand{font-size:23px;font-weight:900;color:var(--gold)}.status{font-size:13px;color:#c2d2e2}
 .layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.8fr);gap:14px;margin-top:16px}
 .panel{background:#182538ef;border:1px solid #52647a;border-radius:15px;padding:15px;min-width:0}.panel h2{font-size:17px;color:var(--gold);margin:0 0 12px}
@@ -27,8 +27,8 @@ footer{text-align:center;color:#8193a8;font-size:12px;padding:0 18px 25px}
 <header><div class="logo">سبيستون</div><p>قناة شباب المستقبل • رحلة إلى 2005–2007</p></header>
 <main>
 <section class="tv-shell" aria-label="تلفزيون سبيستون">
- <div class="tv-frame"><div class="screen"><iframe id="player" title="أرشيف سبيستون داخل شاشة التلفزيون" src="https://www.dailymotion.com/embed/video/x3fc55x" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
- <div class="tv-bottom"><div class="brand">SPACETOON • 2005–2007</div><div class="status" id="status">أرشيف سبيستون • اختر فقرة من جدول اليوم</div></div>
+ <div class="tv-frame"><div class="screen"><iframe id="player" title="أرشيف سبيستون داخل شاشة التلفزيون" src="https://www.dailymotion.com/embed/video/x3fc55x" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="off-air" id="off-air" hidden><strong id="off-air-title"></strong><span>لا يتوفر تسجيل موثّق لهذه الفقرة.</span></div></div></div>
+ <div class="tv-bottom"><div class="brand">SPACETOON • 2005–2007</div><div class="status" id="status" role="status">تسجيل 2005 • تشاهدون اليوم وفواصل قديمة</div><a id="source-link" href="https://www.dailymotion.com/video/x3fc55x" target="_blank" rel="noopener">افتح المصدر</a></div>
 </section>
 <div class="layout">
  <section class="panel"><h2>جدول يوم تلفزيوني تجريبي <span class="tag rebuild">إعادة بناء تاريخية</span></h2>
@@ -37,9 +37,9 @@ footer{text-align:center;color:#8193a8;font-size:12px;padding:0 18px 25px}
   <button class="slot" data-kind="archive"><span class="time">08:00–10:00</span><span>كوكب مغامرات<small>مغامرات وأعمال عائلية من مكتبة الفترة • إعادة بناء</small></span></button>
   <button class="slot" data-kind="archive"><span class="time">10:00–12:00</span><span>كوكب أكشن<small>مسلسلات حركة ومغامرة • إعادة بناء</small></span></button>
   <button class="slot" data-kind="archive"><span class="time">12:00–14:00</span><span>كوكب كوميديا<small>رسوم كوميدية وفواصل • إعادة بناء</small></span></button>
-  <button class="slot" data-kind="archive"><span class="time">14:00–16:00</span><span>كوكب زمردة<small>فقرة موجهة للفتيات والعائلة • إعادة بناء</small></span></button>
+  <button class="slot" data-dm="x3jyvkw" data-label="كوكب زمردة • فاصل قصير من 2006" data-kind="archive"><span class="time">14:00–16:00</span><span>كوكب زمردة<small>فاصل قصير من 2006 • ليس تسجيل الفقرة الكاملة</small></span></button>
   <button class="slot" data-kind="archive"><span class="time">16:00–18:00</span><span>كوكب رياضة<small>مسلسلات رياضية ومنافسات • إعادة بناء</small></span></button>
-  <button class="slot" data-kind="episode"><span class="time">18:00–20:00</span><span>موكب العصور <span class="tag verified">حلقات أرشيفية موجودة</span><small>برنامج موثق على سبيستون 2006؛ الحلقات المحفوظة متاحة عبر أرشيف القناة.</small></span></button>
+  <button class="slot" data-kind="episode"><span class="time">18:00–20:00</span><span>موكب العصور <span class="tag verified">حلقات أرشيفية موجودة</span><small>برنامج موثق على سبيستون 2006؛ لا يوجد رابط تشغيل لهذه الفقرة هنا.</small></span></button>
   <button class="slot" data-kind="archive"><span class="time">20:00–22:00</span><span>سهرة المسلسلات<small>إعادة حلقات من برامج النهار • إعادة بناء</small></span></button>
   <button class="slot" data-kind="archive"><span class="time">22:00–00:00</span><span>إعادات المساء<small>إعادة برامج مختارة قبل فترة الإغلاق • إعادة بناء</small></span></button>
   <button class="slot" data-kind="archive"><span class="time">00:00–06:00</span><span>إعادة منتصف الليل<small>فترة إعادة ليلية؛ تفاصيل ترتيبها اليومي غير موثقة هنا.</small></span></button>
@@ -48,65 +48,56 @@ footer{text-align:center;color:#8193a8;font-size:12px;padding:0 18px 25px}
  </section>
  <aside class="panel"><h2>تسجيلات بث تلفزيوني قديمة • VHS / TV capture</h2>
  <div class="breaks">
-  <button data-video="cTsUR7nAB1c" data-label="2006 • History Planet • سنعود بعد قليل / عدنا">فاصل تاريخ 2006 • بث أصلي</button>
-  <button data-video="Hd53u77fTpc" data-label="2005 • Sports Planet • سنعود بعد قليل / عدنا">فاصل رياضة 2005</button>
-  <button data-video="Ei7fsSnuDFo" data-label="2006 • Zomoroda Planet • سنعود بعد قليل / عدنا">فاصل زمردة 2006</button>
-  <button data-video="MFRnf3I_sAM" data-label="تجميعة فواصل سبيستون 2000–2009 • ساعة تقريباً">ساعة فواصل 2000–2009</button>
   <button data-dm="x3fc55x" data-label="تسجيل 2005 • تشاهدون اليوم وفواصل قديمة">تسجيل 2005 • تشاهدون اليوم</button>
   <button data-dm="x3k29sh" data-label="فاصل كوكب علوم • 2006">فاصل كوكب علوم 2006</button>
   <button data-dm="x3k0hn1" data-label="فاصل كوكب أبجد • 2006">فاصل كوكب أبجد 2006</button>
   <button data-dm="x3jyvkw" data-label="فاصل كوكب زمردة • 2006">فاصل كوكب زمردة 2006</button>
  </div>
- <p class="hint">هذه تسجيلات تلفزيونية قديمة منشورة على Dailymotion. تسجيل 2005 يجمع فقرة "تشاهدون اليوم" وفواصل؛ تسجيلات 2006 المتاحة هنا فواصل قصيرة وليست بثاً كاملاً طوال اليوم. <a href="https://www.dailymotion.com/video/x3fc55x" target="_blank" rel="noopener">المصدر الأصلي</a>.</p>
+ <p class="hint">تسجيل 2005 يجمع فقرة «تشاهدون اليوم» وفواصل. تسجيلات 2006 هنا فواصل قصيرة وليست بثاً كاملاً.</p>
  <hr style="border-color:#52647a;margin:15px 0">
- <h2>مقاطع أرشيفية إضافية</h2>
- <div class="breaks">
-  <button data-video="bw5erN6FRVg" data-label="إبقوا معنا • فاصل أرشيفي">إبقوا معنا</button>
-  <button data-video="35GC15AxWbo" data-label="يحكى أن • إعلان أرشيفي">يحكى أن</button>
-  <button data-video="G_oI_luTLA8" data-label="خبوط • إعلان أرشيفي">خبوط</button>
-  <button data-video="TchPewcUMRQ" data-label="مورتال كومبات • إعلان أرشيفي">مورتال كومبات</button>
-  <button data-video="GW7onKmI1T4" data-label="أوف سايد • إعلان أرشيفي">أوف سايد</button>
-  <button data-video="36wrMxNL74g" data-label="سوبرمان • إعلان أرشيفي">سوبرمان</button>
-  <button data-video="pBbyaMERhcc" data-label="فيفي والزهرات الصغيرات • إعلان أرشيفي">فيفي والزهرات الصغيرات</button>
-  <button data-video="SZsVODi7B70" data-label="سلاحف النينجا • إعلان أرشيفي">سلاحف النينجا</button>
- </div>
- <p class="hint">هذه المقاطع منشورة بوصفها فواصل/إعلانات من حقبة 2005–2012، ولا يمكن تأكيد أن كل واحد منها يعود تحديداً إلى 2005 أو 2006 أو 2007.</p>
- <hr style="border-color:#52647a;margin:15px 0">
- <h2>مصادر الأرشيف الخارجي</h2>
- <p class="hint">أضفنا هنا التسجيلات المنشورة في مواقع الأرشيف الخارجية. افتح المصدر من الرابط؛ بعض المواقع تعرض التسجيل في صفحتها ولا تسمح بتضمينه داخل شاشة التلفزيون.</p>
- <div class="breaks">
-  <button data-dm="x3fc55x" data-label="تسجيل سبيستون 2005 • تشاهدون اليوم وفواصل قديمة">شغّل تسجيل 2005 داخل التلفزيون</button>
-  <a href="https://www.dailymotion.com/video/x3fc55x" target="_blank" rel="noopener">فتح تسجيل 2005 على Dailymotion</a>
+ <h2>مصادر أرشيفية إضافية</h2>
+ <div class="archive-links">
+  <a href="https://archive.org/details/sbys-ton-daaayat-mnoaa-2006-1" target="_blank" rel="noopener">مجموعة تسجيلات سبيستون على Internet Archive • 2005–2013</a>
   <a href="https://www.dailymotion.com/playlist/xaxnk6" target="_blank" rel="noopener">أرشيف فواصل سبيستون على Dailymotion</a>
-  <a href="https://nogomi-videos.ru/search/%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86-%D8%AA%D9%84%D9%81%D8%B2%D9%8A%D9%88%D9%86-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%D9%8A%D9%86-%D8%A7%D9%81%D8%AA%D8%AA%D8%A7%D8%AD-2002" target="_blank" rel="noopener">تسجيل ساعة من بث 2002 • Nogomi</a>
  </div>
- <p class="hint">تسجيل 2005 هو مقطع قصير يجمع فقرة «تشاهدون اليوم» وفواصل. صفحة Nogomi تعرض نتيجة بعنوان بث سبيستون 2002 ومدتها 1:00:11؛ هذا أقدم من هدفنا 2005–2007. روابط المصادر تفتح خارج المشغل عند الحاجة.</p>
- <p class="hint"><span class="tag verified">مصدر خارجي</span> المشغل يستخدم مصادر الأرشيف الخارجي فقط. <span class="tag rebuild">إعادة بناء</span> جدول اليوم المقترح ليس جدول بث أصلياً موثقاً.</p>
+ <p class="hint">مجموعة Internet Archive تضم مقاطع متفرقة من سنوات مختلفة، وليست تسجيلاً متواصلاً ليوم واحد.</p>
  </aside>
 </div>
 <p class="hint">ملاحظة حقوق: الموقع لا يستضيف أو ينسخ التسجيلات؛ يشغّل تضمينات Dailymotion وروابط مباشرة إلى مواقع الأرشيف. قد تتغير الإتاحة بحسب المصدر والبلد.</p>
 </main><footer>تجربة أرشيفية غير رسمية • جميع الحقوق لأصحابها</footer>
 <script>
-const player=document.getElementById('player'),status=document.getElementById('status');
-function playDailymotion(id,label){
- player.src='https://www.dailymotion.com/embed/video/'+id;
- status.textContent=label||'تسجيل أرشيفي • Dailymotion';
+const player = document.getElementById('player');
+const statusLine = document.getElementById('status');
+const offAir = document.getElementById('off-air');
+const offAirTitle = document.getElementById('off-air-title');
+const source = document.getElementById('source-link');
+const controls = [...document.querySelectorAll('.slot, .breaks button[data-dm]')];
+function tune(button) {
+ controls.forEach(b => {
+  b.classList.toggle('active', b === button);
+  b.setAttribute('aria-pressed', String(b === button));
+ });
+ const id = button.dataset.dm;
+ if (!id) {
+  const label = button.querySelector('span:nth-child(2)').childNodes[0].textContent.trim();
+  player.src = 'about:blank';
+  player.hidden = true;
+  source.hidden = true;
+  source.removeAttribute('href');
+  offAirTitle.textContent = label;
+  offAir.hidden = false;
+  statusLine.textContent = label + ' • لا يتوفر تسجيل موثّق لهذه الفقرة';
+  return;
+ }
+ player.src = 'https://www.dailymotion.com/embed/video/' + id + '?autoplay=1';
+ source.href = 'https://www.dailymotion.com/video/' + id;
+ player.hidden = false;
+ source.hidden = false;
+ offAir.hidden = true;
+ statusLine.textContent = button.dataset.label;
 }
-document.querySelectorAll('[data-dm]').forEach(b=>b.addEventListener('click',()=>playDailymotion(b.dataset.dm,b.dataset.label)));
-document.getElementById('replay')?.addEventListener('click',()=>{const src=player.src;player.src='';player.src=src;});
-const scheduleSources=[
- {id:'x3fc55x',label:'تسجيل 2005 • تشاهدون اليوم وفواصل قديمة'},
- {id:'x3k29sh',label:'فاصل كوكب علوم • 2006'},
- {id:'x3k0hn1',label:'فاصل كوكب أبجد • 2006'},
- {id:'x3jyvkw',label:'فاصل كوكب زمردة • 2006'},
- null,null,null,null,null,null
-];
-document.querySelectorAll('.slot').forEach((b,i)=>b.addEventListener('click',()=>{
- document.querySelectorAll('.slot').forEach(x=>x.classList.remove('active'));
- b.classList.add('active');
- const item=scheduleSources[i];
- const slotName=b.querySelector('span:nth-child(2)').childNodes[0].textContent.trim();
- if(item) playDailymotion(item.id,slotName+' • '+item.label);
- else status.textContent=slotName+' • لا يتوفر حتى الآن تسجيل خارجي موثّق لهذه الفقرة؛ لم نضع فيديو بديلاً غير مطابق.';
-}));
+controls.forEach(b => {
+ b.setAttribute('aria-pressed', String(b.dataset.dm === 'x3fc55x'));
+ b.addEventListener('click', () => tune(b));
+});
 </script></body></html>
