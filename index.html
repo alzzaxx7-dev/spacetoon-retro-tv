@@ -22,82 +22,172 @@ button,select{font:inherit;border-radius:9px;border:1px solid #667b91;background
 .breaks{display:flex;gap:7px;flex-wrap:wrap}.breaks button{font-size:12px}
 footer{text-align:center;color:#8193a8;font-size:12px;padding:0 18px 25px}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.slot{grid-template-columns:78px 1fr}.tv-shell{border-radius:22px}.tv-frame{padding:7px}}
+.screen video{width:100%;height:100%;display:block;background:#000;object-fit:contain}
+.onair{color:#d3ffe4;background:#204938;font-weight:bold}.off-air{z-index:1}.off-air button{justify-self:center;margin-top:10px}
+.tv-bottom .row{flex:1;justify-content:flex-start}.active{border-color:var(--gold);background:#5b4329}
+.tuner{display:flex;align-items:center;gap:8px;font-size:13px}.tuner select{max-width:175px}
+@media(max-width:760px){.tv-bottom{gap:9px}.tv-bottom .brand{font-size:17px}.tv-bottom .row{flex:1 0 100%;display:grid;grid-template-columns:1fr 1fr}.tv-bottom button,.tuner select{font-size:13px;padding:9px}.tv-bottom button{min-height:44px}.tuner{font-size:12px}.tuner select{max-width:135px}}
+#status{margin:9px 5px 3px;min-height:1.4em}.slot{cursor:pointer}.slot:focus-visible{outline-offset:2px}
+#clock{font-variant-numeric:tabular-nums;direction:ltr;display:inline-block}
+.screen:after{background:repeating-linear-gradient(0deg,#0000 0 3px,#00000008 4px 5px);box-shadow:inset 0 0 24px #0005}
 </style></head>
 <body>
-<header><div class="logo">سبيستون</div><p>قناة شباب المستقبل • رحلة إلى 2005–2007</p></header>
+<header><div class="logo">سبيستون</div><p>تلفزيون الذكريات • تسجيلات من 2005–2007</p></header>
 <main>
 <section class="tv-shell" aria-label="تلفزيون سبيستون">
- <div class="tv-frame"><div class="screen"><iframe id="player" title="أرشيف سبيستون داخل شاشة التلفزيون" src="https://www.dailymotion.com/embed/video/x3fc55x" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="off-air" id="off-air" hidden><strong id="off-air-title"></strong><span>لا يتوفر تسجيل موثّق لهذه الفقرة.</span></div></div></div>
- <div class="tv-bottom"><div class="brand">SPACETOON • 2005–2007</div><div class="status" id="status" role="status">تسجيل 2005 • تشاهدون اليوم وفواصل قديمة</div><a id="source-link" href="https://www.dailymotion.com/video/x3fc55x" target="_blank" rel="noopener">افتح المصدر</a></div>
+ <div class="tv-frame"><div class="screen">
+  <video id="player" playsinline muted preload="auto" aria-label="شاشة التلفزيون"></video>
+  <div class="off-air" id="screen-note" hidden><strong id="screen-text"></strong><button id="retry" hidden>شغّل القناة</button></div>
+ </div></div>
+ <div class="tv-bottom"><div class="brand">SPACETOON <span id="mode" class="tag onair">مباشر</span></div><label class="tuner" for="channel">السنة <select id="channel"><option value="mix">مزيج 2005–2007</option><option>2005</option><option>2006</option><option>2007</option></select></label><div class="row">
+  <button id="power" aria-pressed="true" aria-label="تشغيل أو إطفاء">إطفاء</button>
+  <button id="sound" aria-pressed="false">تشغيل الصوت</button>
+  <button id="live">العودة للمباشر</button>
+  <button id="full">ملء الشاشة</button>
+ </div></div>
+ <div id="status" class="status" role="status"></div>
 </section>
 <div class="layout">
- <section class="panel"><h2>جدول يوم تلفزيوني تجريبي <span class="tag rebuild">إعادة بناء تاريخية</span></h2>
- <div class="schedule" id="schedule">
-  <button class="slot" data-kind="archive"><span class="time">06:00–08:00</span><span>صباح الكواكب<small>فقرات أطفال ورسوم قصيرة • إعادة بناء</small></span></button>
-  <button class="slot" data-kind="archive"><span class="time">08:00–10:00</span><span>كوكب مغامرات<small>مغامرات وأعمال عائلية من مكتبة الفترة • إعادة بناء</small></span></button>
-  <button class="slot" data-kind="archive"><span class="time">10:00–12:00</span><span>كوكب أكشن<small>مسلسلات حركة ومغامرة • إعادة بناء</small></span></button>
-  <button class="slot" data-kind="archive"><span class="time">12:00–14:00</span><span>كوكب كوميديا<small>رسوم كوميدية وفواصل • إعادة بناء</small></span></button>
-  <button class="slot" data-dm="x3jyvkw" data-label="كوكب زمردة • فاصل قصير من 2006" data-kind="archive"><span class="time">14:00–16:00</span><span>كوكب زمردة<small>فاصل قصير من 2006 • ليس تسجيل الفقرة الكاملة</small></span></button>
-  <button class="slot" data-kind="archive"><span class="time">16:00–18:00</span><span>كوكب رياضة<small>مسلسلات رياضية ومنافسات • إعادة بناء</small></span></button>
-  <button class="slot" data-kind="episode"><span class="time">18:00–20:00</span><span>موكب العصور <span class="tag verified">حلقات أرشيفية موجودة</span><small>برنامج موثق على سبيستون 2006؛ لا يوجد رابط تشغيل لهذه الفقرة هنا.</small></span></button>
-  <button class="slot" data-kind="archive"><span class="time">20:00–22:00</span><span>سهرة المسلسلات<small>إعادة حلقات من برامج النهار • إعادة بناء</small></span></button>
-  <button class="slot" data-kind="archive"><span class="time">22:00–00:00</span><span>إعادات المساء<small>إعادة برامج مختارة قبل فترة الإغلاق • إعادة بناء</small></span></button>
-  <button class="slot" data-kind="archive"><span class="time">00:00–06:00</span><span>إعادة منتصف الليل<small>فترة إعادة ليلية؛ تفاصيل ترتيبها اليومي غير موثقة هنا.</small></span></button>
- </div>
- <p class="hint">هذا جدول يوم كامل مُعاد بناؤه لأجواء الحقبة، وليس جدول بث أصلياً موثقاً ليوم بعينه. لا توجد لدينا حالياً ورقة بث أصلية تثبت هذه الأوقات أو ترتيب البرامج.</p>
+ <section class="panel"><h2>الآن وبعد قليل <span class="tag rebuild">بث أرشيفي مُعاد ترتيبه</span></h2>
+ <p class="hint">توقيت الدوحة <b id="clock"></b> • اختر فقرة لمشاهدتها الآن، أو عُد إلى البث المتزامن مع الساعة.</p>
+ <div id="schedule" class="schedule"></div>
  </section>
- <aside class="panel"><h2>تسجيلات بث تلفزيوني قديمة • VHS / TV capture</h2>
- <div class="breaks">
-  <button data-dm="x3fc55x" data-label="تسجيل 2005 • تشاهدون اليوم وفواصل قديمة">تسجيل 2005 • تشاهدون اليوم</button>
-  <button data-dm="x3k29sh" data-label="فاصل كوكب علوم • 2006">فاصل كوكب علوم 2006</button>
-  <button data-dm="x3k0hn1" data-label="فاصل كوكب أبجد • 2006">فاصل كوكب أبجد 2006</button>
-  <button data-dm="x3jyvkw" data-label="فاصل كوكب زمردة • 2006">فاصل كوكب زمردة 2006</button>
- </div>
- <p class="hint">تسجيل 2005 يجمع فقرة «تشاهدون اليوم» وفواصل. تسجيلات 2006 هنا فواصل قصيرة وليست بثاً كاملاً.</p>
- <hr style="border-color:#52647a;margin:15px 0">
- <h2>مصادر أرشيفية إضافية</h2>
- <div class="archive-links">
-  <a href="https://archive.org/details/sbys-ton-daaayat-mnoaa-2006-1" target="_blank" rel="noopener">مجموعة تسجيلات سبيستون على Internet Archive • 2005–2013</a>
-  <a href="https://www.dailymotion.com/playlist/xaxnk6" target="_blank" rel="noopener">أرشيف فواصل سبيستون على Dailymotion</a>
- </div>
- <p class="hint">مجموعة Internet Archive تضم مقاطع متفرقة من سنوات مختلفة، وليست تسجيلاً متواصلاً ليوم واحد.</p>
+ <aside class="panel"><h2>عن الأرشيف</h2>
+ <p id="coverage" class="hint"></p>
+ <div class="archive-links"><a id="source-link" target="_blank" rel="noopener">مصدر التسجيل الحالي • Internet Archive</a><a href="https://archive.org/details/sbys-ton-daaayat-mnoaa-2006-1" target="_blank" rel="noopener">مجموعة تسجيلات البث والفواصل</a></div>
+ <p class="hint">المقاطع من تسجيلات أرشيفية، وترتيبها من إعداد هذا الموقع لا من جدول بث أصلي. قسم المزيج يضم بعض الفواصل التي لا تُعرف سنتها بدقة. لا يستضيف الموقع ملفات الفيديو.</p>
  </aside>
 </div>
-<p class="hint">ملاحظة حقوق: الموقع لا يستضيف أو ينسخ التسجيلات؛ يشغّل تضمينات Dailymotion وروابط مباشرة إلى مواقع الأرشيف. قد تتغير الإتاحة بحسب المصدر والبلد.</p>
 </main><footer>تجربة أرشيفية غير رسمية • جميع الحقوق لأصحابها</footer>
 <script>
-const player = document.getElementById('player');
-const statusLine = document.getElementById('status');
-const offAir = document.getElementById('off-air');
-const offAirTitle = document.getElementById('off-air-title');
-const source = document.getElementById('source-link');
-const controls = [...document.querySelectorAll('.slot, .breaks button[data-dm]')];
-function tune(button) {
- controls.forEach(b => {
-  b.classList.toggle('active', b === button);
-  b.setAttribute('aria-pressed', String(b === button));
- });
- const id = button.dataset.dm;
- if (!id) {
-  const label = button.querySelector('span:nth-child(2)').childNodes[0].textContent.trim();
-  player.src = 'about:blank';
-  player.hidden = true;
-  source.hidden = true;
-  source.removeAttribute('href');
-  offAirTitle.textContent = label;
-  offAir.hidden = false;
-  statusLine.textContent = label + ' • لا يتوفر تسجيل موثّق لهذه الفقرة';
-  return;
+'use strict';
+const sets={"mix":[["كوكب أكشن","block","2005",113.08,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/kokb-akshn-2005.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/kokb-akshn-2005.mp4"],["إعلانات كوكب مغامرات","break","2006",135.03,"stuff-spacetoon-aired-on-the-adventure-block-in-2006","https://ia903106.us.archive.org/13/items/stuff-spacetoon-aired-on-the-adventure-block-in-2006/Stuff%20spacetoon%20aired%20on%20the%20adventure%20block%20in%202006.mp4","https://archive.org/download/stuff-spacetoon-aired-on-the-adventure-block-in-2006/Stuff%20spacetoon%20aired%20on%20the%20adventure%20block%20in%202006.mp4"],["مدينة مدهش • جناح سبيستون","block","2005",762.36,"mnoaaat-msgl-mn-asbys-ton-aal-alnayl-sat-2002","https://dn600205.us.archive.org/0/items/mnoaaat-msgl-mn-asbys-ton-aal-alnayl-sat-2002/mdyn-mdhsh-2005-gnah-sbys-ton.mp4","https://archive.org/download/mnoaaat-msgl-mn-asbys-ton-aal-alnayl-sat-2002/mdyn-mdhsh-2005-gnah-sbys-ton.mp4"],["فواصل وإعلانات • ١","break","2006",319.09,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/sbys-ton-daaayat-mnoaa-2006-1.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/sbys-ton-daaayat-mnoaa-2006-1.mp4"],["كوكب كوميديا","block","2005",115.54,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/kokb-komydya-2005.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/kokb-komydya-2005.mp4"],["تشاهدون اليوم","break","2005–2013",20.85,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/tshahdon-alyom-2-sbys-ton.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/tshahdon-alyom-2-sbys-ton.mp4"],["عيد سبيستون","block","2007",573.42,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/aayd-sbys-ton-2007.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/aayd-sbys-ton-2007.mp4"],["فواصل وإعلانات • ٢","break","2006",293.55,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/sbys-ton-daaayat-mnoaa-2006-2.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/sbys-ton-daaayat-mnoaa-2006-2.mp4"],["كوكب أبجد","block","2005",162.29,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/kokb-abgd-2005.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/kokb-abgd-2005.mp4"],["فواصل وإعلانات • ٣","break","2006",207.63,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/sbys-ton-daaayat-mnoaa-2006-3.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/sbys-ton-daaayat-mnoaa-2006-3.mp4"],["كوكب رياضة","block","2005",105.51,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/kokb-ryad-2005.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/kokb-ryad-2005.mp4"],["فواصل وإعلانات • ٤","break","2006",253.98,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/sbys-ton-daaayat-mnoaa-2006-4.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/sbys-ton-daaayat-mnoaa-2006-4.mp4"],["فواصل وإعلانات • ٥","break","2006",220.96,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/sbys-ton-daaayat-mnoaa-2006-5.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/sbys-ton-daaayat-mnoaa-2006-5.mp4"],["فواصل وإعلانات • ٦","break","2006",306.43,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/sbys-ton-daaayat-mnoaa-2006-6.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/sbys-ton-daaayat-mnoaa-2006-6.mp4"]],"2005":[["كوكب أكشن","block","2005",113.08,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/kokb-akshn-2005.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/kokb-akshn-2005.mp4"],["بعد قليل","break","2005–2013",10.08,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/baad-klyl-1-sbys-ton.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/baad-klyl-1-sbys-ton.mp4"],["مدينة مدهش • جناح سبيستون","block","2005",762.36,"mnoaaat-msgl-mn-asbys-ton-aal-alnayl-sat-2002","https://dn600205.us.archive.org/0/items/mnoaaat-msgl-mn-asbys-ton-aal-alnayl-sat-2002/mdyn-mdhsh-2005-gnah-sbys-ton.mp4","https://archive.org/download/mnoaaat-msgl-mn-asbys-ton-aal-alnayl-sat-2002/mdyn-mdhsh-2005-gnah-sbys-ton.mp4"],["كوكب كوميديا","block","2005",115.54,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/kokb-komydya-2005.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/kokb-komydya-2005.mp4"],["تشاهدون اليوم","break","2005–2013",20.85,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/tshahdon-alyom-2-sbys-ton.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/tshahdon-alyom-2-sbys-ton.mp4"],["كوكب أبجد","block","2005",162.29,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/kokb-abgd-2005.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/kokb-abgd-2005.mp4"],["بعد قليل","break","2005–2013",10.17,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/baad-klyl-2-sbys-ton.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/baad-klyl-2-sbys-ton.mp4"],["كوكب رياضة","block","2005",105.51,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/kokb-ryad-2005.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/kokb-ryad-2005.mp4"]],"2006":[["إعلانات كوكب مغامرات","break","2006",135.03,"stuff-spacetoon-aired-on-the-adventure-block-in-2006","https://ia903106.us.archive.org/13/items/stuff-spacetoon-aired-on-the-adventure-block-in-2006/Stuff%20spacetoon%20aired%20on%20the%20adventure%20block%20in%202006.mp4","https://archive.org/download/stuff-spacetoon-aired-on-the-adventure-block-in-2006/Stuff%20spacetoon%20aired%20on%20the%20adventure%20block%20in%202006.mp4"],["فواصل وإعلانات • ١","break","2006",319.09,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/sbys-ton-daaayat-mnoaa-2006-1.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/sbys-ton-daaayat-mnoaa-2006-1.mp4"],["فواصل وإعلانات • ٢","break","2006",293.55,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/sbys-ton-daaayat-mnoaa-2006-2.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/sbys-ton-daaayat-mnoaa-2006-2.mp4"],["فواصل وإعلانات • ٣","break","2006",207.63,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/sbys-ton-daaayat-mnoaa-2006-3.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/sbys-ton-daaayat-mnoaa-2006-3.mp4"],["فواصل وإعلانات • ٤","break","2006",253.98,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/sbys-ton-daaayat-mnoaa-2006-4.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/sbys-ton-daaayat-mnoaa-2006-4.mp4"],["فواصل وإعلانات • ٥","break","2006",220.96,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/sbys-ton-daaayat-mnoaa-2006-5.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/sbys-ton-daaayat-mnoaa-2006-5.mp4"],["فواصل وإعلانات • ٦","break","2006",306.43,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/sbys-ton-daaayat-mnoaa-2006-6.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/sbys-ton-daaayat-mnoaa-2006-6.mp4"]],"2007":[["عيد سبيستون","block","2007",573.42,"sbys-ton-daaayat-mnoaa-2006-1","https://dn601204.us.archive.org/0/items/sbys-ton-daaayat-mnoaa-2006-1/aayd-sbys-ton-2007.mp4","https://archive.org/download/sbys-ton-daaayat-mnoaa-2006-1/aayd-sbys-ton-2007.mp4"]]};
+const $=id=>document.getElementById(id), video=$('player'), channel=$('channel');
+const note=$('screen-note'), retry=$('retry'), guide=$('schedule');
+const EPOCH=Date.UTC(2025,0,1), clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Qatar',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+let powered=true, offset=0, onDemand=false, active=-1, deadline, attempt=0, generation=0, moving=false, bad=new Set(), guideKey='';
+const params=new URLSearchParams(location.search);
+if(Object.hasOwn(sets,params.get('channel'))) channel.value=params.get('channel');
+const list=()=>sets[channel.value];
+const total=()=>list().reduce((a,c)=>a+c[3],0);
+const now=()=> (Date.now()-EPOCH)/1000+offset;
+const pos=()=>((now()%total())+total())%total();
+function locate(at=pos()){
+ let start=0;
+ for(const [i,c] of list().entries()){
+  if(at<start+c[3] || i===list().length-1) return [i,Math.max(0,at-start)];
+  start+=c[3];
  }
- player.src = 'https://www.dailymotion.com/embed/video/' + id + '?autoplay=1';
- source.href = 'https://www.dailymotion.com/video/' + id;
- player.hidden = false;
- source.hidden = false;
- offAir.hidden = true;
- statusLine.textContent = button.dataset.label;
 }
-controls.forEach(b => {
- b.setAttribute('aria-pressed', String(b.dataset.dm === 'x3fc55x'));
- b.addEventListener('click', () => tune(b));
-});
+function beginAt(i,s=0){offset+=list().slice(0,i).reduce((a,c)=>a+c[3],s)-pos()}
+function overlay(message='',action=false){
+ note.hidden=!message; $('screen-text').textContent=message; retry.hidden=!action;
+}
+function display(){
+ const clips=list(), [i,s]=locate(), mode=powered?(onDemand?'مشاهدة مؤجلة':'مباشر'):'متوقف';
+ $('mode').textContent=mode;
+ $('clock').textContent=clock.format(new Date());
+ $('coverage').textContent=clips.length+' مقطع • '+Math.ceil(total()/60)+' دقيقة تقريباً، تُعاد على مدار اليوم.'+(clips.length===1?' لا يتوفر هنا سوى هذا التسجيل لهذه السنة.':'');
+ const key=[channel.value,i,onDemand,powered].join(':');
+ if(key===guideKey) return;
+ guideKey=key;
+ const chosen=document.activeElement?.dataset?.slot;
+ const fragment=document.createDocumentFragment();
+ let t=Date.now()-s*1000;
+ for(let n=0;n<clips.length;n++){
+  const k=(i+n)%clips.length,c=clips[k],b=document.createElement('button');
+  b.type='button'; b.className='slot'+(n===0&&powered?' active':''); b.dataset.slot=k;
+  b.setAttribute('aria-pressed',String(n===0&&powered));
+  const time=document.createElement('span');time.className='time';time.textContent=n===0&&powered?'الآن':clock.format(new Date(t));
+  const label=document.createElement('span');label.textContent=c[0];
+  const detail=document.createElement('small');detail.textContent=(c[1]==='break'?'فاصل / إعلان':'تسجيل أرشيفي')+' • '+c[2]+' • '+Math.floor(c[3]/60)+':'+String(Math.floor(c[3]%60)).padStart(2,'0');
+  label.append(detail);b.append(time,label);fragment.append(b);
+  t+=c[3]*1000;
+ }
+ guide.replaceChildren(fragment);
+ if(chosen!==undefined) guide.querySelector('[data-slot="'+chosen+'"]')?.focus({preventScroll:true});
+}
+function stopStream(){
+ generation++; clearTimeout(deadline); video.onloadedmetadata=null;video.onerror=null; video.onplaying=null;video.onended=null;video.onwaiting=null;video.onstalled=null;
+ video.pause();video.removeAttribute('src');video.load();active=-1;moving=false;
+}
+function play(n,source=0){
+ if(!powered)return;
+ stopStream();
+ const c=list()[n], g=generation;
+ active=n;attempt=source;
+ $('status').textContent=c[0]+' • '+c[2]; $('source-link').href='https://archive.org/details/'+c[4];
+ overlay('جارٍ ضبط الإشارة…');
+ const alive=()=>powered&&g===generation;
+ const fail=()=>{
+  if(!alive())return;
+  if(attempt===0){play(n,1);return;}
+  bad.add(n); const count=list().length;
+  for(let d=1;d<count;d++){
+   const k=(n+d)%count;
+   if(!bad.has(k)){onDemand=true;beginAt(k);play(k);display();return;}
+  }
+  stopStream();$('status').textContent='تعذّر تشغيل التسجيل من الأرشيف';overlay('لا توجد إشارة من الأرشيف',true);
+ };
+ const watch=(ms)=>{clearTimeout(deadline);deadline=setTimeout(fail,ms)};
+ video.onerror=fail;
+ video.onwaiting=()=>{if(moving&&alive())watch(16000)};
+ video.onloadedmetadata=()=>{
+  if(!alive())return;
+  const [k,s]=locate();
+  if(k===n&&s>0.75){
+   video.currentTime=Math.min(s,Math.max(0,video.duration-0.25));
+  }
+  video.play().catch(e=>{
+   if(!alive())return;
+   if(e.name==='NotAllowedError'){clearTimeout(deadline);overlay('اضغط لتشغيل القناة',true)}
+   else if(e.name!=='AbortError') fail();
+  });
+ };
+ video.onplaying=()=>{if(!alive())return;moving=true;clearTimeout(deadline);overlay()};
+ video.onended=()=>{if(!alive())return;const k=(n+1)%list().length;beginAt(k);play(k);display()};
+ video.src=c[5+source];watch(22000);
+ video.play().catch(e=>{if(alive()&&e.name==="NotAllowedError"){clearTimeout(deadline);overlay("اضغط لتشغيل القناة",true)}});
+}
+function goLive(){powered=true;bad.clear();offset=0;onDemand=false;powerLabel();play(locate()[0]);display()}
+function powerLabel(){$('power').textContent=powered?'إطفاء':'تشغيل';$('power').setAttribute('aria-pressed',String(powered))}
+$('power').onclick=()=>{
+ if(!powered){goLive();return;}
+ powered=false;stopStream();powerLabel();overlay('التلفزيون مطفأ');$('status').textContent='';display();
+};
+$('live').onclick=goLive; retry.onclick=()=>{
+ if(video.readyState>=1&&powered&&active>=0){
+  video.play().catch(()=>goLive());
+ }else{goLive()}
+};
+$('sound').onclick=()=>{
+ video.muted=!video.muted;$('sound').textContent=video.muted?'تشغيل الصوت':'كتم الصوت';
+ $('sound').setAttribute('aria-pressed',String(!video.muted));
+ if(powered&&active>=0)video.play().catch(()=>{});
+};
+$('full').onclick=()=>{
+ if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});return}
+ if(!powered)return;
+ if(video.webkitEnterFullscreen){try{video.webkitEnterFullscreen();return}catch{}}
+ if(video.requestFullscreen) video.requestFullscreen().catch(()=>{});
+};
+channel.onchange=()=>{
+ const url=new URL(location.href);url.searchParams.set('channel',channel.value);history.replaceState(null,'',url);
+ goLive();
+};
+guide.onclick=e=>{
+ const b=e.target.closest('[data-slot]');
+ if(!b)return;powered=true;powerLabel();onDemand=true;bad.clear();const n=Number(b.dataset.slot);beginAt(n);play(n);display();
+};
+function checkClock(){
+ if(powered&&active>=0&&moving&&!video.seeking&&(!video.paused||video.ended)){
+  const [i,s]=locate();
+  if(i!==active){play(i)}
+  else if(!onDemand&&Math.abs(video.currentTime-s)>7&&Number.isFinite(video.duration)&&s<video.duration-.25){video.currentTime=s}
+ }
+ display();
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkClock()});
+setInterval(checkClock,1000);
+goLive();
 </script></body></html>
